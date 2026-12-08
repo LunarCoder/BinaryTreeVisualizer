@@ -133,6 +133,8 @@ speed.addEventListener("input", () => {
   // As the slider goes up, the delay goes down in ms (faster)
   // Max speed is no delay
   delay = 5000 - speed.value;
+  const speedValue = document.getElementById("speedValue");
+  speedValue.textContent = `Current speed: ${delay / 1000} seconds per line.`;
 });
 
 
