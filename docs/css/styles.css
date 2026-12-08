@@ -87,7 +87,7 @@ nav {
   
   align-self: center;
   transform: translateY(-6vh);
-  height: 50%;
+  height: 80%;
   width: 25vw;
   background-color: rgb(37, 44, 69);
   border: 5px solid rgb(50, 255, 50);
@@ -115,6 +115,21 @@ nav {
   padding: 10px;
   font-size: 18px;
   overflow-y: auto;
+}
+
+#code .code-line {
+  display: block;
+}
+
+#code .highlighted {
+  background-color: #ffed99;
+  color: #222;
+}
+
+#description {
+  color: rgb(255, 255, 255);
+  font-size: 20px;
+  margin-top: 10px;
 }
 
 #bottomnav {
