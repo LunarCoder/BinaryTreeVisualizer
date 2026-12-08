@@ -22,17 +22,18 @@ const selByRankButton = document.getElementById("selByRank");
 // Initial tree and random tree configuration
 const initialTreeSize = 15; // Number of nodes in the initial random tree
 const minValue = 0; // Minimum value for random nodes
-const maxValue = 100; // Maximum value for random nodes
+//const maxValue = 100; // Maximum value for random nodes
 
 // Helper sleep function for async operations
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function randomTree(tree, initialSize = 15, minValue = 0, maxValue = 100) {
+function randomTree(tree, initialSize = 15, minValue = 0) {
+  const maxValue = initialSize * 8; // Set maxValue based on initialSize
   let generatedValues = [];
-  for (let i = 0; i < 15; i++) {
-    let val = Math.floor(Math.random() * 100);
+  for (let i = 0; i < initialSize; i++) {
+    let val = Math.floor(Math.random() * (maxValue - minValue + 1)) + minValue;
     while (generatedValues.includes(val)) {
-      val = Math.floor(Math.random() * 100);
+      val = Math.floor(Math.random() * (maxValue - minValue + 1)) + minValue;
     }
     console.log(`Generated unique value: ${val}`);
     generatedValues.push(val);
@@ -44,7 +45,7 @@ function randomTree(tree, initialSize = 15, minValue = 0, maxValue = 100) {
 // Calls the bare-bone insert function because we don't need highlighting for that
 console.log("Drawing initial tree..");
 const initialTree = new BinarySearchTree();
-randomTree(initialTree, initialTreeSize, minValue, maxValue);
+randomTree(initialTree, initialTreeSize, minValue);
 let nodes = drawTree(initialTree, document.getElementById("bst"));
 
 
@@ -100,15 +101,32 @@ selByRankButton.addEventListener("click", async () => {
   input.value = "";
 });
 
+// Clear tree and code view.
 clearButton.addEventListener("click", () => {
   initialTree.clear();
   nodes = drawTree(initialTree, document.getElementById("bst"));
+
+  code.replaceChildren();
+  description.textContent = "Awaiting algorithm execution...";
 });
 
+// Optionally adds a tree size from the input field, or generates a random tree of the default size.
 randomButton.addEventListener("click", () => {
   initialTree.clear();
-  randomTree(initialTree, initialTreeSize, minValue, maxValue);
+  
+  const value = parseInt(input.value);
+
+  if (!isNaN(value)) {
+    randomTree(initialTree, value, minValue);
+  } else {
+    randomTree(initialTree, initialTreeSize, minValue);
+  }
+
   nodes = drawTree(initialTree, document.getElementById("bst"));
+
+  code.replaceChildren();
+  description.textContent = `Generated tree with size ${initialTree._getSize(initialTree.root)}. Awaiting algorithm execution...`;
+  input.value = "";
 });
 
 speed.addEventListener("input", () => {

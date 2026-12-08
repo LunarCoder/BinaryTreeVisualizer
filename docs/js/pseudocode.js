@@ -58,11 +58,15 @@ export const PSEUDOCODE = {
       if node = root
         root = node.left
       return node.left
-    successor = node.right
-    while successor.left != null
-      successor = successor.left
-    node.value = successor.value
-    node.right = delete(successor.value, node.right)
+    Choose either successor or predecessor to replace the node, depending on which subtree is taller.
+    if height(node.left) > height(node.right)
+      predecessor = maximum node in node.left subtree
+      node.value = predecessor.value
+      node.left = delete(predecessor.value, node.left)
+    else
+      successor = minimum node in node.right subtree
+      node.value = successor.value
+      node.right = delete(successor.value, node.right)
   return node`.split("\n"),
 
   selectByRank: 
