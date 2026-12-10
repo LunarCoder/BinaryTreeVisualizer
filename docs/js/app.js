@@ -3,7 +3,7 @@
 // Imports
 import { BinarySearchTree } from "./bst.js";
 import {drawTree, highlightNode, unhighlightNode} from "./drawer.js";
-import { PSEUDOCODE } from "./pseudocode.js";
+import { PSEUDOCODE, ALG_GITHUB} from "./pseudocode.js";
 
 // HTML element links
 const input = document.getElementById("valueInput");
@@ -181,7 +181,14 @@ function showPseudocode(algorithm, currentLine, text = "") {
 
     code.appendChild(lineElement);
   });
-
+  
+  // Add a link to the GitHub source for the current algorithm
+  const githubLink = document.createElement("a");
+  githubLink.href = ALG_GITHUB[algorithm];
+  githubLink.textContent = "View on GitHub";
+  githubLink.style.color = "#2ad8ff";
+  code.appendChild(githubLink);
+  
   // Set xtra description of the current step, if applicable
   if (text.length > 0) {
     description.textContent = text;

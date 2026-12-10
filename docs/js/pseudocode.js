@@ -1,4 +1,4 @@
-// This file contains the pseudocode for the four algorithms used in app.js.
+// This file contains the pseudocode plus links to their respective GitHub source.
 // The format is an array of strings, one per line, for each algorithm in the object.
 
 export const PSEUDOCODE = {
@@ -91,3 +91,11 @@ export const PSEUDOCODE = {
       current = current.right
   return null`.split("\n")
 };
+
+// Permalinks to the GitHub source for each algorithm
+export const ALG_GITHUB = {
+  search: "https://github.com/LunarCoder/BinaryTreeVisualizer/blob/7c3da381da784171910d4b2cd3ca61f33d083755/docs/js/bst.js#L28",
+  insert: "https://github.com/LunarCoder/BinaryTreeVisualizer/blob/7c3da381da784171910d4b2cd3ca61f33d083755/docs/js/bst.js#L95",
+  delete: "https://github.com/LunarCoder/BinaryTreeVisualizer/blob/7c3da381da784171910d4b2cd3ca61f33d083755/docs/js/bst.js#L196",
+  selectByRank: "https://github.com/LunarCoder/BinaryTreeVisualizer/blob/7c3da381da784171910d4b2cd3ca61f33d083755/docs/js/bst.js#L417"
+}
