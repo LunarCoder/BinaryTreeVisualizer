@@ -58,7 +58,7 @@ export const PSEUDOCODE = {
       if node = root
         root = node.left
       return node.left
-    Choose either successor or predecessor to replace the node, depending on which subtree is taller.
+    Choose either successor or predecessor to replace node
     if height(node.left) > height(node.right)
       predecessor = maximum node in node.left subtree
       node.value = predecessor.value

@@ -20,14 +20,14 @@ const deleteButton = document.getElementById("delete");
 const selByRankButton = document.getElementById("selByRank");
 
 // Initial tree and random tree configuration
-const initialTreeSize = 15; // Number of nodes in the initial random tree
+const initialTreeSize = 10; // Number of nodes in the initial random tree
 const minValue = 0; // Minimum value for random nodes
 //const maxValue = 100; // Maximum value for random nodes
 
 // Helper sleep function for async operations
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function randomTree(tree, initialSize = 15, minValue = 0) {
+function randomTree(tree, initialSize = 10, minValue = 0) {
   const maxValue = initialSize * 8; // Set maxValue based on initialSize
   let generatedValues = [];
   for (let i = 0; i < initialSize; i++) {
@@ -134,7 +134,7 @@ speed.addEventListener("input", () => {
   // Max speed is no delay
   delay = 5000 - speed.value;
   const speedValue = document.getElementById("speedValue");
-  speedValue.textContent = `Current speed: ${delay / 1000} seconds per line.`;
+  speedValue.textContent = `Current speed: ${delay / 1000} second${delay / 1000 !==  1 ? "s" : ""}`;
 });
 
 
